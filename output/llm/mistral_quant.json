@@ -1,0 +1,59 @@
+[
+  {
+    "test_case_id": "TC-12345-REQ-117.130-001A",
+    "requirement_id": "REQ-117.130-001A",
+    "description": "Verify that a hazard analysis is conducted for a new product",
+    "input_data": "",
+    "expected_output": "Hazard analysis report completed and submitted to regulatory authorities",
+    "steps": [
+      "Identify all potential hazards associated with the new product",
+      "Evaluate the risks associated with each identified hazard",
+      "Develop a plan to mitigate or control identified risks",
+      "Implement the plan to mitigate or control identified risks"
+    ],
+    "notes": ""
+  },
+  {
+    "test_case_id": "TC-001-REQ-117.130-001B",
+    "requirement_id": "REQ-117.130-001B",
+    "description": "Verify that known hazards are identified.",
+    "input_data": "",
+    "expected_output": "Identified known hazards",
+    "steps": [],
+    "notes": ""
+  },
+  {
+    "test_case_id": "TC-019-REQ-117.130-001C",
+    "requirement_id": "REQ-117.130-001C",
+    "description": "Verify that the system can identify reasonably foreseeable hazards.",
+    "input_data": "Sample data containing information about possible hazards.",
+    "expected_output": "The system identifies all reasonably foreseeable hazards in the input data.",
+    "steps": [
+      "Provide sample data containing information about possible hazards.",
+      "Enter the data into the system for analysis.",
+      "Verify that the system has identified all reasonably foreseeable hazards."
+    ],
+    "notes": "This test verifies that the system is able to correctly identify hazards based on the provided input data."
+  },
+  {
+    "test_case_id": "TC-123-REQ-117.130-001F",
+    "requirement_id": "REQ-117.130-001F",
+    "description": "Verify that a hazard analysis is written",
+    "input_data": null,
+    "expected_output": "A hazard analysis must be written",
+    "steps": [],
+    "notes": ""
+  },
+  {
+    "test_case_id": "TC-12345-REQ-117.130-002A",
+    "requirement_id": "REQ-117.130-002A",
+    "description": "Verify the presence of biological hazards in raw materials",
+    "input_data": "Raw materials samples",
+    "expected_output": "Identification of biological hazards in raw materials samples",
+    "steps": [
+      "Provide raw materials samples for testing.",
+      "Test the samples for biological hazards using appropriate methods."
+    ],
+    "notes": "This test case is required by regulatory standard 21 CFR 117.130."
+  }
+]

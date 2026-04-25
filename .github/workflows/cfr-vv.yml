@@ -1,0 +1,57 @@
+name: CFR V&V
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  vv:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Generate requirements.json and structure
+        working-directory: ${{ github.workspace }}
+        run: |
+          mkdir -p output
+          python scripts/generate_requirements.py \
+            -i "Input CFR File/CFR-117.130.md" \
+            -o output/requirements.json \
+            -s output/expected_structure_full.json \
+            -c "21 CFR 117.130"
+
+      - name: Generate test cases
+        run: |
+          python scripts/generate_test_cases.py \
+            -r output/requirements.json \
+            -s output/expected_structure.json \
+            -o output/test_cases.json
+
+      - name: Verify requirement structure
+        run: |
+          python scripts/verify.py \
+            -r output/requirements.json \
+            -s output/expected_structure.json
+
+      - name: Validate test cases
+        run: |
+          python scripts/validate.py \
+            -r output/requirements.json \
+            -s output/expected_structure.json \
+            -t output/test_cases.json
+
+      - name: Upload artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cfr-vv-artifacts
+          path: |
+            output/
+            forensick.log

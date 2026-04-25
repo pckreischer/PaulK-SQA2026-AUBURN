@@ -1,0 +1,52 @@
+[
+  {
+    "test_case_id": "TC-001",
+    "requirement_id": "REQ-117.130-001A",
+    "description": "Verify that conduct hazard analysis."
+  },
+  {
+    "test_case_id": "TC-002",
+    "requirement_id": "REQ-117.130-001B",
+    "description": "Verify that identify known hazards."
+  },
+  {
+    "test_case_id": "TC-003",
+    "requirement_id": "REQ-117.130-001C",
+    "description": "Verify that identify reasonably foreseeable hazards."
+  },
+  {
+    "test_case_id": "TC-004",
+    "requirement_id": "REQ-117.130-001F",
+    "description": "Verify that hazard analysis must be written."
+  },
+  {
+    "test_case_id": "TC-005",
+    "requirement_id": "REQ-117.130-002A",
+    "description": "Verify that biological hazards."
+  },
+  {
+    "test_case_id": "TC-006",
+    "requirement_id": "REQ-117.130-002B",
+    "description": "Verify that chemical hazards."
+  },
+  {
+    "test_case_id": "TC-007",
+    "requirement_id": "REQ-117.130-003A",
+    "description": "Verify that evaluate identified hazards."
+  },
+  {
+    "test_case_id": "TC-008",
+    "requirement_id": "REQ-117.130-003A1",
+    "description": "Verify that assess severity and probability of hazard occurrence."
+  },
+  {
+    "test_case_id": "TC-009",
+    "requirement_id": "REQ-117.130-003B",
+    "description": "Verify that consider effects on safety of finished food."
+  },
+  {
+    "test_case_id": "TC-010",
+    "requirement_id": "REQ-117.130-003B1",
+    "description": "Verify that formulation of the food."
+  }
+]

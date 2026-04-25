@@ -1,0 +1,77 @@
+{
+  "per_requirement": {
+    "REQ-117.130-001A": {
+      "mistral": {
+        "coverage": true,
+        "correctness": true,
+        "completeness": true
+      },
+      "mistral_quant": {
+        "coverage": true,
+        "correctness": true,
+        "completeness": false
+      }
+    },
+    "REQ-117.130-001B": {
+      "mistral": {
+        "coverage": true,
+        "correctness": true,
+        "completeness": true
+      },
+      "mistral_quant": {
+        "coverage": true,
+        "correctness": true,
+        "completeness": false
+      }
+    },
+    "REQ-117.130-001C": {
+      "mistral": {
+        "coverage": true,
+        "correctness": true,
+        "completeness": true
+      },
+      "mistral_quant": {
+        "coverage": true,
+        "correctness": true,
+        "completeness": true
+      }
+    },
+    "REQ-117.130-001F": {
+      "mistral": {
+        "coverage": true,
+        "correctness": true,
+        "completeness": true
+      },
+      "mistral_quant": {
+        "coverage": true,
+        "correctness": true,
+        "completeness": false
+      }
+    },
+    "REQ-117.130-002A": {
+      "mistral": {
+        "coverage": true,
+        "correctness": true,
+        "completeness": true
+      },
+      "mistral_quant": {
+        "coverage": true,
+        "correctness": true,
+        "completeness": true
+      }
+    }
+  },
+  "summary": {
+    "mistral": {
+      "coverage": 1.0,
+      "correctness": 1.0,
+      "completeness": 1.0
+    },
+    "mistral_quant": {
+      "coverage": 1.0,
+      "correctness": 1.0,
+      "completeness": 0.4
+    },
+    "count": 5
+  }
+}

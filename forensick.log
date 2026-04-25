@@ -1,0 +1,4 @@
+{"ts": "2026-04-25T04:10:43.619833+00:00", "level": "INFO", "event": "selection", "message": "Selected 10 atomic rules", "extra": {"selected": ["REQ-117.130-001A", "REQ-117.130-001B", "REQ-117.130-001C", "REQ-117.130-001F", "REQ-117.130-002A", "REQ-117.130-002B", "REQ-117.130-003A", "REQ-117.130-003A1", "REQ-117.130-003B", "REQ-117.130-003B1"]}}
+{"ts": "2026-04-25T04:10:43.620179+00:00", "level": "INFO", "event": "generation_complete", "message": "Wrote 10 test cases", "extra": {"output": "output/test_cases.json", "missing": []}}
+{"ts": "2026-04-25T04:10:43.665449+00:00", "level": "INFO", "event": "verification_passed", "message": "All 10 expected rules present"}
+{"ts": "2026-04-25T04:10:43.710680+00:00", "level": "INFO", "event": "validation_passed", "message": "10 test cases validate against 10 selected rules"}

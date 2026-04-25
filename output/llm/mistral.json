@@ -1,0 +1,64 @@
+[
+  {
+    "test_case_id": "TC-001-REQ-117.130-001A",
+    "requirement_id": "REQ-117.130-001A",
+    "description": "Verifies the hazard analysis is conducted according to 21 CFR 117.130",
+    "input_data": "Regulatory document 21 CFR 117.130",
+    "expected_output": "Documented hazard analysis in compliance with 21 CFR 117.130",
+    "steps": [
+      "Review the regulatory document",
+      "Identify potential hazards",
+      "Document the hazard analysis"
+    ],
+    "notes": "This test case assumes that the necessary resources and expertise are available."
+  },
+  {
+    "test_case_id": "TC-001-REQ-117.130-001B",
+    "requirement_id": "REQ-117.130-001B",
+    "description": "Verifying the identification of known hazards as per 21 CFR 117.130",
+    "input_data": "Known hazard data from regulatory documentation",
+    "expected_output": "A list of identified known hazards",
+    "steps": [
+      "Gather known hazard data from regulatory documentation",
+      "Verify if the known hazards are properly identified and documented"
+    ],
+    "notes": "This test case is specific to the regulatory requirement REQ-117.130."
+  },
+  {
+    "test_case_id": "TC-001-REQ-117.130-001C",
+    "requirement_id": "REQ-117.130-001C",
+    "description": "Verify identification of reasonably foreseeable hazards as per 21 CFR 117.130",
+    "input_data": "Sample product design, manufacturing process details, and operating environment details",
+    "expected_output": "Identified list of reasonably foreseeable hazards associated with the product",
+    "steps": [
+      "Gather product design, manufacturing process details, and operating environment details",
+      "Identify potential hazards based on these details",
+      "Document and verify identified hazards against regulatory requirements"
+    ],
+    "notes": "This test case requires collaboration with product designers, manufacturers, and regulatory compliance specialists."
+  },
+  {
+    "test_case_id": "TC-001-REQ-117.130-001F",
+    "requirement_id": "REQ-117.130-001F",
+    "description": "Verifies that a hazard analysis is written according to the specified requirement.",
+    "input_data": "A written hazard analysis document",
+    "expected_output": "The hazard analysis document meets the requirements outlined in 21 CFR 117.130",
+    "steps": [
+      "Review the hazard analysis document"
+    ],
+    "notes": ""
+  },
+  {
+    "test_case_id": "TC-001-REQ-117.130-002A",
+    "requirement_id": "REQ-117.130-002A",
+    "description": "Verification of biological hazard control measures in the production process.",
+    "input_data": "Samples from production process",
+    "expected_output": "Absence of biological hazards detected through laboratory analysis",
+    "steps": [
+      "Collect samples from production process",
+      "Analyze samples for presence of biological hazards in a lab",
+      "Document and review results"
+    ],
+    "notes": "Proper Personal Protective Equipment (PPE) should be used during sample collection."
+  }
+]
