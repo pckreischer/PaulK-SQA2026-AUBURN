@@ -1,104 +1,83 @@
-Paul Kreischer
-Software Quality Assurance Course Project
-
----
-
 # CFR_TEST
-# Verification & Validation Project – 21 CFR Atomic Rules
+Verification & Validation pipeline for 21 CFR atomic rules.
 
-## Project Overview
+## Requirements
 
-This project is designed to teach students **Verification & Validation (V&V) of regulatory requirements** using Python scripts, JSON files, and GitHub Actions. Students will work in **groups** to extract rules from CFR sections, produce atomic units, generate expected structure, and create test cases. An **individual component** will involve LLM-based test case generation.
+- Python 3.11+
+- (Individual task only) [Ollama](https://ollama.com) running locally with Mistral models pulled
 
----
+## Layout
 
-## Inputs
+```
+Input CFR File/   CFR markdown source (e.g. CFR-117.130.md)
+scripts/          Python scripts for each task
+output/           Generated JSON artifacts (created on first run)
+sample outputs/   Reference outputs to compare against
+.github/workflows/cfr-vv.yml   CI pipeline
+forensick.log     JSON-lines event log (Task 4)
+```
 
-1. **Markdown file with CFR section**  
-   - Example: `21_CFR_117.130.md`in Input CFR File
-   - Contains hierarchical rules with **parent sections and atomic units**.
-   - Example snippet: See sample output for requirement_json, expected_structure.json, and test_cases.json
-  
+## Run the full pipeline locally
 
-## **Group Project Tasks**
+From the repo root:
 
-### **Task 0: Create Project Repo (5 Points)**
-Upload project as a GitHub repo. Add all team members' name. Craete a GitHub action similar to Assignment 6. 
-### **Task 1: Extract and Structure Requirements (20 Points)**
-- Use the provided **Python script** to parse the Markdown CFR section (`21_CFR_117.130.md`) into `requirements.json`.
+```bash
+mkdir -p output
 
-- python command
+# Task 1 — parse CFR markdown into requirements + full structure
+python scripts/generate_requirements.py \
+  -i "Input CFR File/CFR-117.130.md" \
+  -o output/requirements.json \
+  -s output/expected_structure_full.json \
+  -c "21 CFR 117.130"
 
-- python scripts/generate_requirements.py -i "Input CFR File/CFR-117.130.md" -o "Input CFR File/output.json" -c "21 CFR 117.130"
-  
-- **Pick 10 atomic rules** from the parsed list.
-- Modify the provided python script to generate `expected_structure.json` mapping:
-  - Parent requirement ID → list of child letters
-  - Modify the script if necessary to:
-      - Ignore parent/child numbering in the Markdown
-      -Correctly assign child letters
+# Task 2 — generate minimal test cases for the 10 selected rules
+python scripts/generate_test_cases.py \
+  -r output/requirements.json \
+  -s output/expected_structure.json \
+  -o output/test_cases.json
 
+# Task 3 — verification (structure) and validation (coverage + fields)
+python scripts/verify.py \
+  -r output/requirements.json \
+  -s output/expected_structure.json
 
-### **Task 2: Generate Minimal Test Cases (15 Points)**
-Write a script generate_test_cases.py to produce test_cases.json.
- -Input: requirements.json and selected 10 rules in expected_structure.json.
- -Output format (one test case per requirement):
+python scripts/validate.py \
+  -r output/requirements.json \
+  -s output/expected_structure.json \
+  -t output/test_cases.json
+```
 
-### **Task 3: Verification and Validation (10 Points)**
- Use scripts from Assignment 6 for verification and validation.
+`verify.py` and `validate.py` exit non-zero on failure, which is what the CI job keys off of.
 
-### **Task 4: Forensick Integration (10 Points)**
-Pick five methods as per your choice in the V&V scripts or CI workflow to integrate forensick. Example: Requirement skipped/missing, CI build pass/failed.
+## Continuous integration
 
-### **Individual Task (40 Points)**
-- Generate LLM-based test cases for 5 selected rules.
-- Use two LLMs: Mistral and quantized Mistral.
-- Each test case should include:
+[.github/workflows/cfr-vv.yml](.github/workflows/cfr-vv.yml) runs the same four steps on every push to `main`, every PR, and on manual dispatch. Artifacts (`output/` and `forensick.log`) are uploaded from each run.
 
-   -test_case_id: Unique ID (e.g., TC-001)
-   - requirement_id: Requirement being tested
-   -description: What the test verifies
-   - input_data: What input the test uses
-   -expected_output: What result is expected
-   -steps (optional): Step-by-step actions
-  - notes (optional): Any special assumptions
+## Forensick log
 
- -Compare coverage, correctness, and completeness of outputs.
- 
- -Coverage:
-      -Did both LLMs produce at least one test case for this requirement?
-      
- -Correctness:
-      -Does the description match the requirement?
-   
-      -Check if the test actually tests what the requirement says.
-      
- -Completeness:
-      -Are all required fields present?
-      
-      -test_case_id, requirement_id, description, input_data, expected_output
-      
-      -Are optional fields (steps, notes) useful?
+[forensick.log](forensick.log) is appended to as JSON-lines from five integration points:
 
-##**Deliverables**
+1. `selection` — which atomic rules were picked
+2. `missing_requirement` — selected id with no matching requirement
+3. `generation_complete` — test cases written
+4. `verification_passed` / `verification_failed`
+5. `validation_passed` / `validation_failed`
 
-Group Project
--A repo hosted on GitHub. Name of the repo will be TEAMNAME-SQA2026-AUBURN
+## Individual task — LLM-generated test cases
 
--Full completion of all activities as recorded on the GitHub repository
+Requires Ollama with both a full-precision and a quantized Mistral model:
 
--Report describing what activities your performed and what you have learned
+```bash
+ollama pull mistral:7b
+ollama pull mistral:7b-instruct-q4_K_M
 
--Logs/screenshots that show execution of forensics and GitHub action
+python scripts/llm_test_cases.py \
+  -r output/requirements.json \
+  -s output/expected_structure.json \
+  --model-full mistral:7b \
+  --model-quant mistral:7b-instruct-q4_K_M \
+  -o output/llm
+```
 
-Individual
-Upload scripts and a report of comparison of test cases generated by LLMs on CANVAS
-
-**Deadline**
- April 24, 2026
-
-
-
-  
-2. 
-
+This writes per-model test cases plus `comparison.json` with coverage, correctness, and completeness scores per requirement.
